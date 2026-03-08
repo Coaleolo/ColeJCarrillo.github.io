@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - 3D Artist | Game Developer | Animator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/latest/umd/lucide.min.js"></script>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-light tracking-widest">PORTFOLIO</h1>
+                <p class="text-sm text-gray-400">3D Artist | Game Developer | Animator</p>
+            </div>
+        </nav>
+
+        <!-- Hero Section with Featured Projects -->
+        <section class="pt-24 pb-16 px-6">
+            <div class="max-w-7xl mx-auto">
+                <!-- Featured Projects -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20" id="heroProjects"></div>
+
+                <!-- Gallery Section -->
+                <div>
+                    <h3 class="text-xl font-light tracking-widest mb-12 pb-4 border-b border-gray-800">
+                        MORE WORK
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryProjects"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-800 py-12 px-6 mt-20">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-gray-400">
+                <div>
+                    <p>© 2026 All work showcasing 3D Art, Game Development, and Animation</p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">GitHub</a>
+                    <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="#" class="hover:text-white transition-colors">Email</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modal - Project Detail View -->
+        <div id="modalOverlay" class="hidden fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <button
+                id="closeModal"
+                class="absolute top-6 right-6 p-2 hover:bg-gray-900 rounded-full transition-colors"
+            >
+                <svg id="closeIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="max-w-5xl w-full">
+                <!-- Image Carousel -->
+                <div id="carouselContainer" class="relative bg-gradient-to-b from-gray-900 to-black aspect-video mb-8 overflow-hidden">
+                    <img id="modalImage" src="" alt="Project" class="w-full h-full object-cover">
+
+                    <!-- Navigation Arrows -->
+                    <div id="navArrows" class="hidden">
+                        <button
+                            id="prevButton"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+                        >
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button
+                            id="nextButton"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+                        >
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                        
+                        <!-- Image Counter -->
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-gray-400">
+                            <span id="imageCounter">1 / 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Details -->
+                <div class="space-y-6">
+                    <div>
+                        <span id="modalCategory" class="text-sm font-light tracking-widest text-gray-500 uppercase"></span>
+                        <h2 id="modalTitle" class="text-4xl font-light mt-2 mb-4"></h2>
+                        <p id="modalDescription" class="text-lg text-gray-300 leading-relaxed"></p>
+                    </div>
+
+                    <div id="skillsContainer" class="hidden">
+                        <h4 class="text-sm font-light tracking-widest text-gray-500 uppercase mb-3">
+                            Skills & Tools
+                        </h4>
+                        <div id="skillsList" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data
+        const heroProjects = [
+            {
+                id: 1,
+                title: "Stylized Human Character Model",
+                category: "3D Modeling & Texturing",
+                description: "A detailed stylized human character created in Blender using advanced sculpting, retopology, and hand-painted textures. Features professional rigging and preparation for animation.",
+                media: [
+                    { type: 'image', src: 'https://via.placeholder.com/1200x800/2a2a2a/ffffff?text=Character+Model+View+1' },
+                    { type: 'image', src: 'https://via.placeholder.com/1200x800/2a2a2a/ffffff?text=Character+Model+Close-up' }
+                ],
+                skills: ["Blender", "Sculpting", "Retopology", "UV Mapping", "Hand-painted Textures", "Rigging"]
+            },
+            {
+                id: 2,
+                title: "3D Solo Game Development",
+                category: "Game Development & Asset Pipeline",
+                description: "Complete 3D game project demonstrating full asset creation pipeline: custom models, environments, textures, animations, and Unity integration. Showcases technical proficiency and creative vision.",
+                media: [
+                    { type: 'image', src: 'https://via.placeholder.com/1200x800/1a1a2e/ffffff?text=Game+Scene+1' },
+                    { type: 'image', src: 'https://via.placeholder.com/1200x800/1a1a2e/ffffff?text=Game+Environment' }
+                ],
+                skills: ["3D Modeling", "Texturing", "Animation", "Unity", "Level Design", "VFX"]
+            }
+        ];
+
+        const galleryProjects = [
+            {
+                id: 3,
+                title: "Rock Monster Animation",
+                category: "Character Animation",
+                media: [{ type: 'image', src: 'https://via.placeholder.com/500x500/3a3a3a/ffffff?text=Rock+Monster' }],
+                description: "3D animated creature performing nuanced actions with emotional storytelling through cinematic staging."
+            },
+            {
+                id: 4,
+                title: "Floating House Animation",
+                category: "Environmental Animation",
+                media: [{ type: 'image', src: 'https://via.placeholder.com/500x500/3a3a3a/ffffff?text=Floating+House' }],
+                description: "Stylized floating environment with particle systems and cinematic motion design."
+            },
+            {
+                id: 5,
+                title: "Original Narrative Short",
+                category: "Animation & Direction",
+                media: [{ type: 'image', src: 'https://via.placeholder.com/500x500/3a3a3a/ffffff?text=Animation+Short' }],
+                description: "40-second original animation from concept to final render with full creative direction."
+            },
+            {
+                id: 6,
+                title: "Educational Game – Atomic Structure",
+                category: "Game Design & Art Direction",
+                media: [{ type: 'image', src: 'https://via.placeholder.com/500x500/3a3a3a/ffffff?text=Educational+Game' }],
+                description: "Story-driven game teaching atomic structure through interactive narrative and custom sprite animations."
+            },
+            {
+                id: 8,
+                title: "Fantasy Light Novel",
+                category: "Worldbuilding & Narrative",
+                media: [{ type: 'image', src: 'https://via.placeholder.com/500x500/3a3a3a/ffffff?text=Fantasy+Novel' }],
+                description: "Original long-form fantasy narrative with comprehensive worldbuilding and character development."
+            }
+        ];
+
+        // State
+        let selectedProject = null;
+        let currentImageIndex = 0;
+
+        // DOM Elements
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModal = document.getElementById('closeModal');
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+
+        // Initialize
+        function init() {
+            renderHeroProjects();
+            renderGalleryProjects();
+            setupEventListeners();
+        }
+
+        // Render hero projects
+        function renderHeroProjects() {
+            const container = document.getElementById('heroProjects');
+            container.innerHTML = heroProjects.map(project => `
+                <div class="group cursor-pointer project-card" data-project-id="${project.id}">
+                    <div class="relative overflow-hidden bg-gradient-to-b from-gray-900 to-black aspect-square mb-6">
+                        <img
+                            src="${project.media[0].src}"
+                            alt="${project.title}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
+                        
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center">
+                                <div class="w-0 h-0 border-l-8 border-l-white border-t-5 border-t-transparent border-b-5 border-b-transparent ml-1" />
+                            </div>
+                        </div>
+
+                        <div class="absolute top-4 right-4">
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-light tracking-wider">
+                                ${project.category}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h2 class="text-2xl font-light tracking-wide group-hover:translate-x-2 transition-transform duration-300">
+                            ${project.title}
+                        </h2>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            ${project.description}
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            ${project.skills.map(skill => `
+                                <span class="text-xs px-2 py-1 bg-gray-900/50 border border-gray-800 rounded text-gray-300">
+                                    ${skill}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render gallery projects
+        function renderGalleryProjects() {
+            const container = document.getElementById('galleryProjects');
+            container.innerHTML = galleryProjects.map(project => `
+                <div class="group cursor-pointer project-card" data-project-id="${project.id}">
+                    <div class="relative overflow-hidden bg-gradient-to-b from-gray-900 to-black aspect-square mb-4">
+                        <img
+                            src="${project.media[0].src}"
+                            alt="${project.title}"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300" />
+                    </div>
+                    
+                    <h4 class="font-light text-lg group-hover:translate-x-1 transition-transform">
+                        ${project.title}
+                    </h4>
+                    <p class="text-sm text-gray-500">
+                        ${project.category}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            const allProjects = [...heroProjects, ...galleryProjects];
+            
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const projectId = parseInt(card.dataset.projectId);
+                    selectedProject = allProjects.find(p => p.id === projectId);
+                    currentImageIndex = 0;
+                    openModal();
+                });
+            });
+
+            closeModal.addEventListener('click', closeModalFn);
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) closeModalFn();
+            });
+
+            prevButton.addEventListener('click', handlePrevImage);
+            nextButton.addEventListener('click', handleNextImage);
+        }
+
+        // Modal functions
+        function openModal() {
+            updateModalContent();
+            modalOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModalFn() {
+            modalOverlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            selectedProject = null;
+        }
+
+        function updateModalContent() {
+            if (!selectedProject) return;
+
+            document.getElementById('modalImage').src = selectedProject.media[currentImageIndex].src;
+            document.getElementById('modalCategory').textContent = selectedProject.category;
+            document.getElementById('modalTitle').textContent = selectedProject.title;
+            document.getElementById('modalDescription').textContent = selectedProject.description;
+            document.getElementById('imageCounter').textContent = `${currentImageIndex + 1} / ${selectedProject.media.length}`;
+
+            // Show/hide nav arrows
+            const navArrows = document.getElementById('navArrows');
+            if (selectedProject.media.length > 1) {
+                navArrows.classList.remove('hidden');
+            } else {
+                navArrows.classList.add('hidden');
+            }
+
+            // Update skills
+            const skillsContainer = document.getElementById('skillsContainer');
+            const skillsList = document.getElementById('skillsList');
+            if (selectedProject.skills && selectedProject.skills.length > 0) {
+                skillsContainer.classList.remove('hidden');
+                skillsList.innerHTML = selectedProject.skills.map(skill => `
+                    <span class="px-3 py-1 bg-white/5 border border-gray-800 rounded text-sm text-gray-300">
+                        ${skill}
+                    </span>
+                `).join('');
+            } else {
+                skillsContainer.classList.add('hidden');
+            }
+        }
+
+        function handlePrevImage() {
+            currentImageIndex = currentImageIndex === 0 ? selectedProject.media.length - 1 : currentImageIndex - 1;
+            updateModalContent();
+        }
+
+        function handleNextImage() {
+            currentImageIndex = currentImageIndex === selectedProject.media.length - 1 ? 0 : currentImageIndex + 1;
+            updateModalContent();
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
